@@ -1,0 +1,11 @@
+منبع کامل کد Laravel (مدل‌ها، کنترلرها، migration، routes) در همین ریپو تحت Back/laravel قرار دارد.
+
+اگر فایلی ناقص بود، از آرشیو محلی یا همین پوشه app/ و database/ استفاده کنید.
+
+نصب:
+1) composer create-project laravel/laravel my-api
+2) فایل‌های Back/laravel را روی پروژه کپی کنید (app, routes/api.php, database/migrations, config/tarkhineh.php, bootstrap/app.php)
+3) composer require laravel/sanctum
+4) php artisan key:generate && php artisan migrate && php artisan serve
+
+فرانت: VITE_API_BASE_URL=http://127.0.0.1:8000/api
