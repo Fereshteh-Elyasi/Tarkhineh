@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, useNavigate, useLocation, matchPath } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
-import logo from "../assets/Images/Logo.png";
+import logo from "../assets/Images/Logo.jpg";
 import AuthModal from "./AuthModal";
 import SearchModal from "./SearchModal";
 import BranchModal from "./BranchModal";
@@ -141,12 +141,10 @@ function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-white shadow-sm">
         <div className="container mx-auto flex items-center justify-between gap-6 px-4 py-3 md:px-8 lg:px-12">
-          {/* لوگو */}
           <NavLink to="/" className="shrink-0">
             <img src={logo} alt="ترخینه" className="h-9 w-auto md:h-10" />
           </NavLink>
 
-          {/* منوی اصلی - چیدمان از چپ به راست (برعکس عکس) */}
           <nav
             className={`${
               menuOpen ? "flex" : "hidden"
@@ -156,7 +154,6 @@ function Header() {
               صفحه اصلی
             </NavLink>
 
-            {/* دراپ‌داون شعبه */}
             <div className="relative" ref={branchDropdownRef}>
               <button
                 type="button"
@@ -186,7 +183,6 @@ function Header() {
               )}
             </div>
 
-            {/* دراپ‌داون منو */}
             <div className="relative" ref={menuDropdownRef}>
               <button
                 type="button"
@@ -225,7 +221,6 @@ function Header() {
             </NavLink>
           </nav>
 
-          {/* دکمه‌های سمت راست */}
           <div className="flex items-center gap-1.5 md:gap-2">
             <button
               aria-label="جستجو"
