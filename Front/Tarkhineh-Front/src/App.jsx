@@ -13,6 +13,12 @@ import PaymentSuccessPage from "./pages/PaymentSuccessPage";
 import PaymentFailedPage from "./pages/PaymentFailedPage";
 import ProfilePage from "./pages/ProfilePage";
 import FranchisePage from "./pages/FranchisePage";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
+import FaqPage from "./pages/FaqPage";
+import RulesPage from "./pages/RulesPage";
+import PrivacyPage from "./pages/PrivacyPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import ScrollToTop from "./components/ScrollToTop";
 import { CartProvider } from "./context/CartContext";
 import { AuthProvider } from "./context/AuthContext";
@@ -57,6 +63,12 @@ function App() {
                         <Route path="/profile" element={<ProfilePage />} />
                         <Route path="/profile/edit" element={<ProfilePage />} />
                         <Route path="/franchise" element={<FranchisePage />} />
+                        <Route path="/about" element={<AboutPage />} />
+                        <Route path="/contact" element={<ContactPage />} />
+                        <Route path="/faq" element={<FaqPage />} />
+                        <Route path="/rules" element={<RulesPage />} />
+                        <Route path="/privacy" element={<PrivacyPage />} />
+                        <Route path="*" element={<NotFoundPage />} />
                       </Routes>
                     </main>
                     <Footer />
