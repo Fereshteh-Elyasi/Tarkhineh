@@ -34,10 +34,13 @@ export function AuthProvider({ children }) {
     };
   }, [token]);
 
-  const login = useCallback((newToken, userData) => {
-    localStorage.setItem("token", newToken);
-    setToken(newToken);
-    setUser(userData);
+  // AuthModal calls login(user, token)
+  const login = useCallback((userData, newToken) => {
+    const t = typeof userData === "string" ? userData : newToken;
+    const u = typeof userData === "string" ? newToken : userData;
+    if (t) localStorage.setItem("token", t);
+    setToken(t || null);
+    setUser(u || null);
   }, []);
 
   const logout = useCallback(async () => {
@@ -55,6 +58,7 @@ export function AuthProvider({ children }) {
       token,
       loading,
       isAuthenticated: !!token && !!user,
+      isAdmin: !!(user && user.isAdmin),
       login,
       logout,
       setUser,

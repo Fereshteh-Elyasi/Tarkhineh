@@ -19,6 +19,7 @@ import FaqPage from "./pages/FaqPage";
 import RulesPage from "./pages/RulesPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import AdminPage from "./pages/AdminPage";
 import ScrollToTop from "./components/ScrollToTop";
 import { CartProvider } from "./context/CartContext";
 import { AuthProvider } from "./context/AuthContext";
@@ -68,6 +69,7 @@ function App() {
                         <Route path="/faq" element={<FaqPage />} />
                         <Route path="/rules" element={<RulesPage />} />
                         <Route path="/privacy" element={<PrivacyPage />} />
+                        <Route path="/admin" element={<AdminPage />} />
                         <Route path="*" element={<NotFoundPage />} />
                       </Routes>
                     </main>
