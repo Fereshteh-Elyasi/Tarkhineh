@@ -1,7 +1,20 @@
+import { Link } from "react-router-dom";
 import footerBg from "../assets/Images/footer.jpg";
 
-const branchLinks = ["شعبه اکباتان", "شعبه چالوس", "شعبه اقدسیه", "شعبه ونک"];
-const quickLinks = ["پرسش‌های متداول", "قوانین ترخینه", "مدیر مربوطه"];
+const branchLinks = [
+  { name: "شعبه اکباتان", slug: "ekbatan" },
+  { name: "شعبه چالوس", slug: "chaloos" },
+  { name: "شعبه اقدسیه", slug: "aqdasie" },
+  { name: "شعبه ونک", slug: "vanak" },
+];
+
+const quickLinks = [
+  { label: "پرسش‌های متداول", to: "/faq" },
+  { label: "قوانین ترخینه", to: "/rules" },
+  { label: "حریم خصوصی", to: "/privacy" },
+  { label: "درباره ما", to: "/about" },
+  { label: "تماس با ما", to: "/contact" },
+];
 
 function Footer() {
   return (
@@ -15,46 +28,23 @@ function Footer() {
       <div className="relative mx-auto grid max-w-container gap-8 px-4 py-8 md:grid-cols-3">
         <div className="flex flex-col gap-2">
           <h4 className="text-base font-bold">پیام به ترخینه</h4>
-          <form onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-2">
-            <textarea
-              placeholder="پیام شما"
-              rows="3"
-              maxLength={300}
-              className="rounded-md2 bg-white/10 px-3 py-2 text-sm placeholder:text-white/60 focus:outline-none"
-            />
-            <input
-              type="text"
-              placeholder="نام و نام خانوادگی"
-              className="rounded-md2 bg-white/10 px-3 py-2 text-sm placeholder:text-white/60 focus:outline-none"
-            />
-            <input
-              type="text"
-              placeholder="شماره تماس"
-              className="rounded-md2 bg-white/10 px-3 py-2 text-sm placeholder:text-white/60 focus:outline-none"
-            />
-            <input
-              type="email"
-              placeholder="آدرس ایمیل (اختیاری)"
-              className="rounded-md2 bg-white/10 px-3 py-2 text-sm placeholder:text-white/60 focus:outline-none"
-            />
-            <p className="text-xs text-white/60">۰/۳۰۰</p>
-            <button
-              type="submit"
-              className="w-fit rounded-full bg-primary px-8 py-2 text-sm font-bold text-white transition-colors hover:bg-primary-dark"
-            >
-              ارسال پیام
-            </button>
-          </form>
+          <p className="text-sm text-white/80">
+            برای ارسال پیام از صفحه{" "}
+            <Link to="/contact" className="underline hover:text-white">
+              تماس با ما
+            </Link>{" "}
+            استفاده کنید.
+          </p>
         </div>
 
         <div>
           <h4 className="mb-2 text-base font-bold">شعبه‌های ترخینه</h4>
           <ul className="flex flex-col gap-1.5 text-sm text-white/80">
             {branchLinks.map((b) => (
-              <li key={b}>
-                <a href="#branches" className="hover:text-white">
-                  {b}
-                </a>
+              <li key={b.slug}>
+                <Link to={`/branch/${b.slug}`} className="hover:text-white">
+                  {b.name}
+                </Link>
               </li>
             ))}
           </ul>
@@ -64,10 +54,10 @@ function Footer() {
           <h4 className="mb-2 text-base font-bold">دسترسی آسان</h4>
           <ul className="mb-3 flex flex-col gap-1.5 text-sm text-white/80">
             {quickLinks.map((l) => (
-              <li key={l}>
-                <a href="#" className="hover:text-white">
-                  {l}
-                </a>
+              <li key={l.to}>
+                <Link to={l.to} className="hover:text-white">
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>
