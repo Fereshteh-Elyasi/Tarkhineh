@@ -1,69 +1,78 @@
 // src/pages/RulesPage.jsx
 import { Link } from "react-router-dom";
 
+const DiamondBullet = () => (
+  <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rotate-45 rounded-[2px] border-2 border-primary" />
+);
+
 const sections = [
   {
-    title: "۱. پذیرش قوانین",
-    body: "با استفاده از وب‌سایت و خدمات سفارش آنلاین ترخینه، شما این قوانین را می‌پذیرید. در صورت عدم موافقت، لطفاً از خدمات استفاده نکنید.",
+    title: "پذیرش قوانین",
+    body: "با استفاده از وب‌سایت و خدمات سفارش آنلاین ترخینه، این قوانین را می‌پذیرید. در صورت عدم موافقت، لطفاً از خدمات استفاده نکنید.",
   },
   {
-    title: "۲. ثبت سفارش",
-    body: "سفارش پس از تأیید نهایی و پرداخت (یا انتخاب پرداخت در محل در صورت فعال بودن) ثبت می‌شود. مسئولیت صحت آدرس، شماره تماس و جزئیات سفارش بر عهده کاربر است.",
+    title: "ثبت سفارش",
+    body: "سفارش پس از تأیید نهایی و پرداخت (یا انتخاب پرداخت در محل در صورت فعال بودن) ثبت می‌شود. صحت آدرس، شماره تماس و جزئیات سفارش بر عهده کاربر است.",
   },
   {
-    title: "۳. قیمت و موجودی",
-    body: "قیمت‌ها و موجودی غذاها ممکن است بر اساس شعبه و زمان تغییر کند. مبلغ نهایی در مرحله پرداخت نمایش داده می‌شود.",
+    title: "قیمت و موجودی",
+    body: "قیمت‌ها و موجودی ممکن است بر اساس شعبه و زمان تغییر کند. مبلغ نهایی در مرحله پرداخت نمایش داده می‌شود.",
   },
   {
-    title: "۴. لغو و تغییر سفارش",
-    body: "لغو سفارش تا قبل از شروع آماده‌سازی از طریق پروفایل امکان‌پذیر است. پس از آن، لغو منوط به هماهنگی با شعبه و شرایط کاری است.",
+    title: "لغو و تغییر سفارش",
+    body: "لغو تا قبل از شروع آماده‌سازی از طریق پروفایل امکان‌پذیر است. پس از آن، لغو منوط به هماهنگی با شعبه است.",
   },
   {
-    title: "۵. تحویل",
-    body: "زمان تقریبی تحویل اعلام می‌شود و ممکن است به‌دلیل ترافیک یا حجم سفارش تغییر کند. در صورت تأخیر غیرعادی با پشتیبانی تماس بگیرید.",
+    title: "تحویل",
+    body: "زمان تقریبی تحویل اعلام می‌شود و ممکن است به‌دلیل ترافیک یا حجم سفارش تغییر کند. در تأخیر غیرعادی با پشتیبانی تماس بگیرید.",
   },
   {
-    title: "۶. حساب کاربری",
+    title: "حساب کاربری",
     body: "ورود با شماره موبایل و کد یکبارمصرف انجام می‌شود. حفظ امنیت دستگاه و عدم اشتراک‌گذاری کد OTP بر عهده کاربر است.",
   },
   {
-    title: "۷. محتوای سایت",
-    body: "تصاویر و توضیحات غذاها جنبه اطلاع‌رسانی دارند. طعم و ظاهر واقعی ممکن است اندکی متفاوت باشد.",
+    title: "محتوای سایت",
+    body: "تصاویر و توضیحات غذاها جنبه اطلاع‌رسانی دارند و ممکن است طعم و ظاهر واقعی اندکی متفاوت باشد.",
   },
   {
-    title: "۸. تغییرات قوانین",
+    title: "تغییرات قوانین",
     body: "ترخینه می‌تواند این قوانین را به‌روزرسانی کند. نسخه به‌روز در همین صفحه منتشر می‌شود.",
   },
 ];
 
 function RulesPage() {
   return (
-    <div className="bg-surface-soft">
-      <section className="bg-primary py-14 text-white md:py-16">
+    <div>
+      <section className="border-b border-line bg-surface-soft py-12 md:py-14">
         <div className="mx-auto max-w-container px-4 text-center">
-          <h1 className="mb-2 text-3xl font-bold md:text-4xl">قوانین ترخینه</h1>
-          <p className="text-sm text-white/90">شرایط استفاده از خدمات سفارش آنلاین</p>
+          <h1 className="text-2xl font-bold text-ink md:text-3xl">قوانین ترخینه</h1>
+          <p className="mt-2 text-sm text-ink-muted">شرایط استفاده از خدمات سفارش آنلاین</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
-        <div className="space-y-4 section-animate">
-          {sections.map((s) => (
+      <div className="mx-auto max-w-3xl px-4 py-10 md:py-14">
+        <div className="space-y-3">
+          {sections.map((s, i) => (
             <article
               key={s.title}
-              className="rounded-xl border border-line bg-white p-5 shadow-sm"
+              className="rounded-lg2 border border-line bg-surface p-5 shadow-sm2"
             >
-              <h2 className="mb-2 font-bold text-ink">{s.title}</h2>
-              <p className="text-sm leading-7 text-ink-muted">{s.body}</p>
+              <div className="mb-2 flex items-start gap-2">
+                <DiamondBullet />
+                <h2 className="font-bold text-ink">
+                  {i + 1}. {s.title}
+                </h2>
+              </div>
+              <p className="pr-5 text-sm leading-7 text-ink-muted">{s.body}</p>
             </article>
           ))}
         </div>
         <p className="mt-8 text-center text-sm text-ink-muted">
-          برای جزئیات حریم خصوصی، صفحه{" "}
-          <Link to="/privacy" className="font-medium text-primary hover:underline">
+          جزئیات بیشتر درباره داده‌ها را در{" "}
+          <Link to="/privacy" className="font-bold text-primary hover:underline">
             حریم خصوصی
           </Link>{" "}
-          را مطالعه کنید.
+          بخوانید.
         </p>
       </div>
     </div>
