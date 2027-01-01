@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\Api\AddressController;
+use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BranchController;
+use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\DiscountController;
+use App\Http\Controllers\Api\FranchiseController;
 use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\SearchController;
@@ -20,6 +23,9 @@ Route::get('/branches/{slug}', [BranchController::class, 'show']);
 Route::get('/branches/{slug}/dishes', [BranchController::class, 'dishes']);
 Route::get('/branches/{slug}/reviews', [BranchController::class, 'reviews']);
 Route::get('/search', [SearchController::class, 'index']);
+
+Route::post('/contact', [ContactController::class, 'store']);
+Route::post('/franchise', [FranchiseController::class, 'store']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
@@ -42,4 +48,17 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/discount/apply', [DiscountController::class, 'apply']);
     Route::post('/payment/confirm', [DiscountController::class, 'confirmPayment']);
+
+    Route::middleware('admin')->prefix('admin')->group(function () {
+        Route::get('/dashboard', [AdminController::class, 'dashboard']);
+        Route::get('/orders', [AdminController::class, 'orders']);
+        Route::patch('/orders/{id}/status', [AdminController::class, 'updateOrderStatus']);
+        Route::get('/reviews', [AdminController::class, 'reviews']);
+        Route::delete('/reviews/{id}', [AdminController::class, 'deleteReview']);
+        Route::get('/messages', [AdminController::class, 'messages']);
+        Route::post('/messages/{id}/read', [AdminController::class, 'markMessageRead']);
+        Route::delete('/messages/{id}', [AdminController::class, 'deleteMessage']);
+        Route::get('/franchise-requests', [AdminController::class, 'franchiseRequests']);
+        Route::post('/franchise-requests/{id}/read', [AdminController::class, 'markFranchiseRead']);
+    });
 });
