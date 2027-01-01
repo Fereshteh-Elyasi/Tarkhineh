@@ -16,6 +16,7 @@ class User extends Authenticatable
         'display_name',
         'email',
         'birth_date',
+        'is_admin',
     ];
 
     protected $hidden = [
@@ -26,6 +27,7 @@ class User extends Authenticatable
     {
         return [
             'birth_date' => 'date',
+            'is_admin' => 'boolean',
         ];
     }
 
@@ -53,6 +55,7 @@ class User extends Authenticatable
             'displayName' => $this->display_name,
             'email' => $this->email,
             'birthDate' => $this->birth_date?->format('Y-m-d'),
+            'isAdmin' => (bool) $this->is_admin,
         ];
     }
 }
